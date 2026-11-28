@@ -1,0 +1,531 @@
+/* ============================================================================
+   Estilização Mobile-first — Achados & Perdidos do Campus
+   ============================================================================ */
+
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --success: #047857;
+  --success-bg: #d1fae5;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-bg: #fee2e2;
+  --neutral: #475569;
+  --neutral-bg: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 1.5rem 0;
+  margin-bottom: 1.25rem;
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.badge-campus {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.cabecalho h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.subtitulo {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+/* Contadores no cabeçalho (2x2 no mobile) */
+.resumo-contadores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.contador-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.contador-numero {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.contador-label {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+/* Seções principais */
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.painel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+}
+
+.painel-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.painel-topo h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* Formulário e filtros (1 coluna no mobile) */
+.formulario,
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.filtros {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Botões acessíveis para toque (>= 44px) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primario {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secundario {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secundario:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-sucesso {
+  background-color: var(--success);
+  color: #ffffff;
+}
+
+.btn-sucesso:hover {
+  background-color: #065f46;
+}
+
+.btn-perigo {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.btn-perigo:hover {
+  background-color: #fecaca;
+}
+
+.modal .btn-perigo {
+  background-color: var(--danger);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.modal .btn-perigo:hover {
+  background-color: var(--danger-hover);
+}
+
+.btn-texto {
+  background: transparent;
+  color: var(--primary);
+  padding: 0.35rem 0.65rem;
+  min-height: 36px;
+}
+
+.btn-texto:hover {
+  background: #eff6ff;
+}
+
+/* Mural de Cards */
+.grid-itens {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem;
+  background-color: var(--surface-alt);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  border-left: 5px solid var(--primary);
+}
+
+.card-item.status-encontrado {
+  border-left-color: var(--success);
+}
+
+.card-item.status-perdido {
+  border-left-color: var(--warning);
+}
+
+.card-item.status-devolvido {
+  border-left-color: var(--neutral);
+  opacity: 0.92;
+}
+
+.card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badge-status {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.badge-encontrado {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-perdido {
+  background-color: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-devolvido {
+  background-color: var(--neutral-bg);
+  color: var(--neutral);
+}
+
+.item-id {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.card-descricao {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.card-detalhes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.card-detalhes strong {
+  color: var(--text);
+}
+
+.box-devolucao {
+  background-color: #e2e8f0;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  color: #1e293b;
+}
+
+.box-devolucao p {
+  margin: 0.15rem 0;
+}
+
+.card-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Estados vazios e carregamento */
+.estado-lista {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+/* Notificação Toast */
+.toast {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.toast-sucesso {
+  background-color: var(--success-bg);
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.toast-erro {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Modais nativos (<dialog>) */
+.modal {
+  width: calc(100% - 2rem);
+  max-width: 440px;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+}
+
+.modal::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.modal-conteudo {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-conteudo h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.modal-descricao {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.modal-acoes {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+}
+
+.rodape {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 1rem 0 2rem;
+}
+
+/* ============================================================================
+   Breakpoints Responsivos (Mobile-first -> Tablet e Desktop)
+   ============================================================================ */
+
+@media (min-width: 640px) {
+  .resumo-contadores {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .formulario {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .campo-largo {
+    grid-column: 1 / -1;
+  }
+
+  .filtros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .acoes-formulario {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .grid-itens {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-acoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .card-acoes .btn {
+    flex: 1 1 auto;
+  }
+
+  .modal-acoes {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 960px) {
+  .cabecalho-conteudo {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .grid-itens {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

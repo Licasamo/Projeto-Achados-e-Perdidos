@@ -1,0 +1,145 @@
+@baseUrl = http://localhost:3001/api
+
+### ==========================================
+### 1. CATEGORIAS (CRUD + Regra 409)
+### ==========================================
+
+### Listar todas as categorias (200 OK)
+GET {{baseUrl}}/categorias
+
+### Buscar categoria por ID (200 OK)
+GET {{baseUrl}}/categorias/1
+
+### Criar nova categoria (201 Created)
+POST {{baseUrl}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "Materiais Escolares"
+}
+
+### Atualizar categoria (200 OK - ajuste o ID se necessário)
+PUT {{baseUrl}}/categorias/5
+Content-Type: application/json
+
+{
+  "nome": "Livros e Cadernos"
+}
+
+### Excluir categoria sem itens vinculados (204 No Content - ajuste o ID se necessário)
+DELETE {{baseUrl}}/categorias/5
+
+### [ERRO 409] Tentar excluir categoria que possui itens vinculados
+DELETE {{baseUrl}}/categorias/4
+
+### ==========================================
+### 2. LOCAIS (CRUD + Regra 409)
+### ==========================================
+
+### Listar todos os locais (200 OK)
+GET {{baseUrl}}/locais
+
+### Buscar local por ID (200 OK)
+GET {{baseUrl}}/locais/1
+
+### Criar novo local (201 Created)
+POST {{baseUrl}}/locais
+Content-Type: application/json
+
+{
+  "nome": "Auditório Principal"
+}
+
+### Atualizar local (200 OK - ajuste o ID se necessário)
+PUT {{baseUrl}}/locais/6
+Content-Type: application/json
+
+{
+  "nome": "Auditório Bloco C"
+}
+
+### Excluir local sem itens vinculados (204 No Content - ajuste o ID se necessário)
+DELETE {{baseUrl}}/locais/6
+
+### ==========================================
+### 3. ITENS (CRUD + Filtros + Devolução)
+### ==========================================
+
+### Cadastrar novo item encontrado (201 Created)
+POST {{baseUrl}}/itens
+Content-Type: application/json
+
+{
+  "descricao": "Garrafa térmica azul fosca com adesivos",
+  "categoria_id": 4,
+  "local_id": 3,
+  "status": "encontrado"
+}
+
+### Listar todos os itens (200 OK)
+GET {{baseUrl}}/itens
+
+### Filtrar itens por query string: status e categoria (200 OK)
+GET {{baseUrl}}/itens?status=encontrado&categoria=4
+
+### Filtrar itens apenas por status (200 OK)
+GET {{baseUrl}}/itens?status=perdido
+
+### Buscar item específico por ID (200 OK)
+GET {{baseUrl}}/itens/1
+
+### Editar item antes de ser devolvido (200 OK)
+PUT {{baseUrl}}/itens/1
+Content-Type: application/json
+
+{
+  "descricao": "Garrafa térmica azul fosca 500ml",
+  "categoria_id": 4,
+  "local_id": 4,
+  "status": "encontrado"
+}
+
+### Registrar devolução do item (200 OK)
+PATCH {{baseUrl}}/itens/1/devolver
+Content-Type: application/json
+
+{
+  "retirado_por": "Mariana Costa - Sistemas de Informação"
+}
+
+### ==========================================
+### 4. CASOS DE ERRO TRATADOS (Para Apresentação)
+### ==========================================
+
+### [ERRO 400] Cadastrar item sem campos obrigatórios
+POST {{baseUrl}}/itens
+Content-Type: application/json
+
+{
+  "descricao": ""
+}
+
+### [ERRO 404] Buscar item com ID inexistente
+GET {{baseUrl}}/itens/9999
+
+### [ERRO 409] Tentar editar um item que já foi devolvido
+PUT {{baseUrl}}/itens/1
+Content-Type: application/json
+
+{
+  "descricao": "Tentativa de edição pós-devolução",
+  "categoria_id": 4,
+  "local_id": 4,
+  "status": "encontrado"
+}
+
+### [ERRO 409] Tentar devolver novamente um item já devolvido
+PATCH {{baseUrl}}/itens/1/devolver
+Content-Type: application/json
+
+{
+  "retirado_por": "Outra Pessoa"
+}
+
+### Excluir item (204 No Content)
+DELETE {{baseUrl}}/itens/1

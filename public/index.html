@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achados &amp; Perdidos do Campus — UNEX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div>
+        <span class="badge-campus">Campus UNEX • OAT2</span>
+        <h1>Achados &amp; Perdidos</h1>
+        <p class="subtitulo">
+          Registre objetos perdidos ou encontrados e acompanhe devoluções no campus.
+        </p>
+      </div>
+      <div class="resumo-contadores" aria-label="Resumo de itens">
+        <div class="contador-card">
+          <span class="contador-numero" id="count-total">0</span>
+          <span class="contador-label">Exibidos</span>
+        </div>
+        <div class="contador-card contador-encontrado">
+          <span class="contador-numero" id="count-encontrados">0</span>
+          <span class="contador-label">Encontrados</span>
+        </div>
+        <div class="contador-card contador-perdido">
+          <span class="contador-numero" id="count-perdidos">0</span>
+          <span class="contador-label">Perdidos</span>
+        </div>
+        <div class="contador-card contador-devolvido">
+          <span class="contador-numero" id="count-devolvidos">0</span>
+          <span class="contador-label">Devolvidos</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <!-- Toast de feedback da API -->
+    <div id="toast" class="toast oculto" role="status" aria-live="polite"></div>
+
+    <!-- Formulário de Cadastro e Edição -->
+    <section id="secao-formulario" class="painel" aria-labelledby="titulo-formulario">
+      <div class="painel-topo">
+        <h2 id="titulo-formulario">Cadastrar Novo Item</h2>
+        <button type="button" id="btn-cancelar-edicao" class="btn btn-secundario oculto">
+          Cancelar edição
+        </button>
+      </div>
+
+      <form id="form-item" class="formulario">
+        <input type="hidden" id="item-id" />
+
+        <div class="campo campo-largo">
+          <label for="descricao">Descrição do objeto *</label>
+          <textarea
+            id="descricao"
+            name="descricao"
+            rows="2"
+            placeholder="Ex.: Garrafa térmica azul fosca com adesivos, chaveiro prata..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="categoria_id">Categoria *</label>
+          <select id="categoria_id" name="categoria_id" required>
+            <option value="">Carregando categorias...</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="local_id">Local *</label>
+          <select id="local_id" name="local_id" required>
+            <option value="">Carregando locais...</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="status">Situação *</label>
+          <select id="status" name="status" required>
+            <option value="encontrado">Encontrado no campus</option>
+            <option value="perdido">Perdido (procurando)</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="data_registro">Data do registro</label>
+          <input type="date" id="data_registro" name="data_registro" />
+        </div>
+
+        <div class="acoes-formulario campo-largo">
+          <button type="submit" id="btn-salvar" class="btn btn-primario">
+            Salvar Registro
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros via Query String -->
+    <section class="painel" aria-labelledby="titulo-filtros">
+      <div class="painel-topo">
+        <h2 id="titulo-filtros">Mural de Objetos</h2>
+        <button type="button" id="btn-limpar-filtros" class="btn btn-texto">
+          Limpar filtros
+        </button>
+      </div>
+
+      <div class="filtros">
+        <div class="campo">
+          <label for="filtro-status">Filtrar por situação</label>
+          <select id="filtro-status">
+            <option value="">Todos os status</option>
+            <option value="encontrado">Encontrados</option>
+            <option value="perdido">Perdidos</option>
+            <option value="devolvido">Devolvidos</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="filtro-categoria">Filtrar por categoria</label>
+          <select id="filtro-categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grade de Cards -->
+      <div id="estado-lista" class="estado-lista oculto"></div>
+      <div id="lista-itens" class="grid-itens" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Modal para Registrar Devolução -->
+  <dialog id="modal-devolucao" class="modal" aria-labelledby="titulo-modal-devolucao">
+    <form id="form-devolucao" class="modal-conteudo">
+      <h3 id="titulo-modal-devolucao">Registrar Devolução</h3>
+      <p id="devolucao-item-resumo" class="modal-descricao"></p>
+
+      <input type="hidden" id="devolucao-item-id" />
+      <div class="campo">
+        <label for="retirado_por">Nome completo de quem retirou *</label>
+        <input
+          type="text"
+          id="retirado_por"
+          placeholder="Ex.: Mariana Costa - Sistemas de Informação"
+          required
+        />
+      </div>
+
+      <div class="modal-acoes">
+        <button type="button" id="btn-fechar-devolucao" class="btn btn-secundario">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-sucesso">
+          Confirmar Devolução
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal para Confirmar Exclusão -->
+  <dialog id="modal-exclusao" class="modal" aria-labelledby="titulo-modal-exclusao">
+    <div class="modal-conteudo">
+      <h3 id="titulo-modal-exclusao">Excluir Registro</h3>
+      <p id="exclusao-item-resumo" class="modal-descricao"></p>
+      <input type="hidden" id="exclusao-item-id" />
+
+      <div class="modal-acoes">
+        <button type="button" id="btn-cancelar-exclusao" class="btn btn-secundario">
+          Cancelar
+        </button>
+        <button type="button" id="btn-confirmar-exclusao" class="btn btn-perigo">
+          Excluir Definitivamente
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Projeto 2 — Achados &amp; Perdidos do Campus • Desenvolvimento de API's (UNEX)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
