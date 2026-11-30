@@ -1,6 +1,5 @@
-// ============================================================================
+
 // Consumo da API REST com fetch() e manipulação do DOM
-// ============================================================================
 
 const API_URL = '/api';
 
@@ -139,6 +138,7 @@ function preencherSelect(selectEl, lista, textoPadrao) {
 }
 
 // Busca itens na API aplicando os filtros via query string (?status=...&categoria=...)
+
 async function carregarItens() {
   estadoListaEl.textContent = 'Carregando registros...';
   estadoListaEl.classList.remove('oculto');
